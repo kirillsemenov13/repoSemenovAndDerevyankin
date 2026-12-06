@@ -3,7 +3,6 @@
 #include <string.h>
 #include "finance.h"
 
-// Чтение трат из файла с проверкой ошибок (пустой файл, битые строки)
 int load_expenses(const char *filename, Expense list[], int *count) {
     FILE *file = fopen(filename, "r");
     *count = 0;
@@ -41,7 +40,6 @@ int load_expenses(const char *filename, Expense list[], int *count) {
     return 1;
 }
 
-// Сохранение всех трат в файл при выходе
 void save_expenses(const char *filename, const Expense list[], int count) {
     FILE *file = fopen(filename, "w");
     if (!file) {
@@ -56,7 +54,6 @@ void save_expenses(const char *filename, const Expense list[], int count) {
     fclose(file);
 }
 
-// Подсчёт общей суммы всех расходов
 double calc_total(const Expense list[], int count) {
     double total = 0.0;
     for (int i = 0; i < count; i++) {
@@ -65,7 +62,6 @@ double calc_total(const Expense list[], int count) {
     return total;
 }
 
-// Поиск индекса самой крупной траты (-1, если список пуст)
 int find_max_expense(const Expense list[], int count) {
     if (count <= 0) return -1;
 
@@ -78,7 +74,6 @@ int find_max_expense(const Expense list[], int count) {
     return max_idx;
 }
 
-// Распределение сумм по категориям для сводки
 int build_stats(const Expense list[], int count, CategoryStats stats[], int stat_count) {
     for (int j = 0; j < stat_count; j++) {
         stats[j].spent = 0.0;
@@ -93,7 +88,6 @@ int build_stats(const Expense list[], int count, CategoryStats stats[], int stat
                 break;
             }
         }
-        // Если категория нестандартная, записываем в последнюю ("Другое")
         if (!found && stat_count > 0) {
             stats[stat_count - 1].spent += list[i].amount;
         }
@@ -101,7 +95,6 @@ int build_stats(const Expense list[], int count, CategoryStats stats[], int stat
     return stat_count;
 }
 
-// Запрос и добавление новой траты с проверкой ввода
 void ask_new_expense(Expense list[], int *count) {
     if (*count >= MAX_EXPENSES) {
         printf("Ошибка: достигнут лимит записей!\n\n");
