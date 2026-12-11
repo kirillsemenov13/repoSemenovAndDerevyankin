@@ -1,0 +1,16 @@
+# Исполняемые файлы Linux (WSL) и Windows
+a.out
+main
+finance
+app
+program
+*.exe
+*.out
+
+# Объектные и отладочные файлы C
+*.o
+*.obj
+*.dSYM/
+
+# Скрытая папка настроек VS Code
+.vscode/
